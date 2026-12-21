@@ -1,0 +1,12 @@
+{
+  "id": "gtnh-legacy-compat",
+  "name": "GTNH Legacy Compat",
+  "version": "0.1.0",
+  "description": "Velocity 4.4.1 JoinGame compatibility for GTNH 1.7.10 with Hodgepodge dimension IDs",
+  "url": "https://github.com/UAS-technical-server/GTNH-Legacy-Compat",
+  "authors": [
+    "UAS technical server contributors"
+  ],
+  "main": "dev.uastech.velocity.gtnhlegacycompat.GtnhLegacyCompatPlugin"
+}
+
