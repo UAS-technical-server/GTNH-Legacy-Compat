@@ -19,6 +19,14 @@ The plugin wraps only the `PLAY / CLIENTBOUND / 0x01` codec for protocol 5
 and reads or writes Hodgepodge's trailing four-byte dimension ID, leaving every
 other packet untouched.
 
+It also marks protocol-5 clients as Velocity's internal `LEGACY_FORGE`
+connection type before their initial server choice. Minecraft 1.7.10 Forge does
+not send the `\0FML\0` handshake marker, so Velocity otherwise keeps the
+connection as `UNDETERMINED_17` and uses its fast server-switch packet sequence.
+GTNH clients can retain TileEntities from the previous world during that
+sequence and crash in a renderer. `LEGACY_FORGE` uses the same handshake phases
+but selects Velocity's safe three-packet server switch.
+
 ## Compatibility
 
 - Velocity: **4.4.1-1 only**.
@@ -46,7 +54,7 @@ existing verified copy.
 Output:
 
 ```text
-build/GTNH-Legacy-Compat-0.1.1.jar
+build/GTNH-Legacy-Compat-0.2.0.jar
 ```
 
 ## Install
@@ -56,11 +64,13 @@ startup log must contain:
 
 ```text
 [gtnh-legacy-compat] Patched 1.7.10 JoinGame dimension field to Hodgepodge four-byte integer format
+[gtnh-legacy-compat] Enabled safe legacy Forge server switching for 1.7.10 client
 ```
 
 ## Security and scope
 
 The plugin does not parse chat, commands, credentials, NEB frames, or Forge
 handshake payloads. It implements only the documented Hodgepodge `JoinGame`
-tail field for protocol 5.
+tail field and selects Velocity's built-in legacy Forge safe-switch path for
+protocol 5.
 

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 readonly ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-readonly VERSION='0.1.1'
+readonly VERSION='0.2.0'
 readonly VELOCITY_VERSION='4.4.1-1'
 readonly VELOCITY_SHA256='b42e65870c967e066c4ec464fcebfa115658facb676e0cce6077116b094e0b78'
 readonly VELOCITY_URL="https://fill-data.papermc.io/v1/objects/${VELOCITY_SHA256}/velocity-${VELOCITY_VERSION}.jar"

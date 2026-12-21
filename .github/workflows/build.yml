@@ -20,6 +20,6 @@ jobs:
         run: ./build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: GTNH-Legacy-Compat-0.1.1
-          path: build/GTNH-Legacy-Compat-0.1.1.jar
+          name: GTNH-Legacy-Compat-0.2.0
+          path: build/GTNH-Legacy-Compat-0.2.0.jar
 
