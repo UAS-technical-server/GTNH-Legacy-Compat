@@ -5,18 +5,19 @@ Hodgepodge 2.7.x dimension-ID fixes.
 
 ## Problem
 
-Hodgepodge's `MixinS01PacketJoinGame_FixDimensionID` changes the Minecraft
-1.7.10 `S01PacketJoinGame.dimension` field from one byte to a four-byte integer.
-Velocity 4.4.1 decodes the pre-1.9.1 field as one byte, so the remaining fields
-become misaligned and the backend connection is closed with:
+Hodgepodge's `MixinS01PacketJoinGame_FixDimensionID` injects at `TAIL` in
+Minecraft 1.7.10 `S01PacketJoinGame` and appends an additional four-byte
+dimension ID after the vanilla payload. Velocity 4.4.1's standard codec reads
+the vanilla fields correctly but rejects the four unconsumed bytes with:
 
 ```text
 Packet sent for class ...JoinGamePacket was too big
 ```
 
-The plugin replaces only the `PLAY / CLIENTBOUND / 0x01` codec for protocol 5
-(Minecraft 1.7.6 through 1.7.10). It writes and reads the GTNH dimension field
-as an integer while leaving every other Velocity packet untouched.
+The plugin wraps only the `PLAY / CLIENTBOUND / 0x01` codec for protocol 5
+(Minecraft 1.7.6 through 1.7.10). It delegates the vanilla fields to Velocity
+and reads or writes Hodgepodge's trailing four-byte dimension ID, leaving every
+other packet untouched.
 
 ## Compatibility
 
@@ -45,7 +46,7 @@ existing verified copy.
 Output:
 
 ```text
-build/GTNH-Legacy-Compat-0.1.0.jar
+build/GTNH-Legacy-Compat-0.1.1.jar
 ```
 
 ## Install
@@ -61,5 +62,5 @@ startup log must contain:
 
 The plugin does not parse chat, commands, credentials, NEB frames, or Forge
 handshake payloads. It implements only the documented Hodgepodge `JoinGame`
-field width difference for protocol 5.
+tail field for protocol 5.
 

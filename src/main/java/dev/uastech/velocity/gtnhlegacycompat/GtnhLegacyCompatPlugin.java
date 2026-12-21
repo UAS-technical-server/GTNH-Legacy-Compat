@@ -10,7 +10,7 @@ import org.slf4j.LoggerFactory;
 @Plugin(
     id = "gtnh-legacy-compat",
     name = "GTNH Legacy Compat",
-    version = "0.1.0",
+    version = "0.1.1",
     description = "JoinGame compatibility for GTNH 1.7.10 dimension IDs",
     authors = {"UAS technical server contributors"})
 public final class GtnhLegacyCompatPlugin {

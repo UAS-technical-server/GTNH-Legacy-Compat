@@ -12,6 +12,16 @@ import io.netty.buffer.ByteBuf;
  */
 public final class GtnhJoinGamePacket extends JoinGamePacket {
 
+  private int hodgepodgeDimensionId;
+
+  public int getHodgepodgeDimensionId() {
+    return hodgepodgeDimensionId;
+  }
+
+  public void setHodgepodgeDimensionId(int hodgepodgeDimensionId) {
+    this.hodgepodgeDimensionId = hodgepodgeDimensionId;
+  }
+
   static boolean appliesTo(ProtocolVersion version) {
     // Protocol 5 covers 1.7.6 through 1.7.10. This plugin is installed only
     // on the dedicated GTNH proxy.
@@ -24,16 +34,14 @@ public final class GtnhJoinGamePacket extends JoinGamePacket {
       super.decode(buf, direction, version);
       return;
     }
-
-    setEntityId(buf.readInt());
-    int gamemode = buf.readUnsignedByte();
-    setIsHardcore((gamemode & 0x08) != 0);
-    setGamemode(gamemode & ~0x08);
-    // Hodgepodge writes this vanilla byte field as a four-byte int.
-    setDimension(buf.readInt());
-    setDifficulty((short) buf.readUnsignedByte());
-    setMaxPlayers(buf.readUnsignedByte());
-    setLevelType(ProtocolUtils.readString(buf, 16));
+    super.decode(buf, direction, version);
+    // Hodgepodge injects at TAIL and preserves the vanilla fields, then
+    // appends the full four-byte dimension ID.
+    if (buf.readableBytes() != Integer.BYTES) {
+      throw new IllegalStateException(
+          "GTNH JoinGame trailer must contain exactly one four-byte dimension ID");
+    }
+    hodgepodgeDimensionId = buf.readInt();
   }
 
   @Override
@@ -42,13 +50,8 @@ public final class GtnhJoinGamePacket extends JoinGamePacket {
       super.encode(buf, direction, version);
       return;
     }
-
-    buf.writeInt(getEntityId());
-    buf.writeByte(getIsHardcore() ? getGamemode() | 0x08 : getGamemode());
-    buf.writeInt(getDimension());
-    buf.writeByte(getDifficulty());
-    buf.writeByte(getMaxPlayers());
-    ProtocolUtils.writeString(buf, getLevelType());
+    super.encode(buf, direction, version);
+    buf.writeInt(hodgepodgeDimensionId);
   }
 }
 

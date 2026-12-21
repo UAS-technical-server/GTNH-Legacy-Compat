@@ -23,10 +23,11 @@ public final class CompatibilityTest {
     outbound.setEntityId(0x10203040);
     outbound.setGamemode(1);
     outbound.setIsHardcore(false);
-    outbound.setDimension(1234);
+    outbound.setDimension(-1);
     outbound.setDifficulty((short) 3);
     outbound.setMaxPlayers(16);
     outbound.setLevelType("rwg2_continents");
+    outbound.setHodgepodgeDimensionId(1234);
 
     ByteBuf buffer = Unpooled.buffer();
     outbound.encode(
@@ -43,10 +44,11 @@ public final class CompatibilityTest {
     check(inbound.getEntityId() == 0x10203040, "entity id");
     check(inbound.getGamemode() == 1, "gamemode");
     check(!inbound.getIsHardcore(), "hardcore flag");
-    check(inbound.getDimension() == 1234, "four-byte dimension");
+    check(inbound.getDimension() == -1, "vanilla dimension field");
     check(inbound.getDifficulty() == 3, "difficulty");
     check(inbound.getMaxPlayers() == 16, "max players");
     check("rwg2_continents".equals(inbound.getLevelType()), "level type");
+    check(inbound.getHodgepodgeDimensionId() == 1234, "Hodgepodge trailing dimension");
     buffer.release();
   }
 
